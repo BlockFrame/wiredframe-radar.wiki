@@ -1,23 +1,28 @@
-# Wiredframe Radar
+# R[AI]DAR Wiki
 
-Wiredframe Radar is an evidence-linked daily briefing on AI market signals, research, social discourse and open-source momentum.
+> Evidence-linked daily intelligence across AI news, research, social signals, and open-source momentum.
 
-The live product is available at [radar.wiredframe.xyz](https://radar.wiredframe.xyz).
+[Open the live observatory](https://radar.wiredframe.xyz) · [Repository](https://github.com/BlockFrame/wiredframe-radar) · [Canonical documentation](https://github.com/BlockFrame/wiredframe-radar/tree/main/docs)
 
-## Navigate the project
+## Choose your path
 
-- [[Architecture]] — the collection-to-publication pipeline and its safeguards.
-- [[AI Development Lifecycle]] — how AI-assisted changes move from an idea to production.
-- [[Operations]] — daily runbook, observability and incident handling.
-- [[Security]] — repository controls, secret handling and security triage.
+| I want to… | Start here |
+|---|---|
+| Understand the product | [[Architecture]] and [[Sources and Models]] |
+| Run the project locally | [[Getting Started]] |
+| Diagnose a daily run | [[Operations]] |
+| Propose or build a change | [[Contributing]] and [[AI Development Lifecycle]] |
+| Report a vulnerability | [[Security]] |
 
-## Canonical documentation
+## What R[AI]DAR publishes
 
-The repository is the source of truth for versioned technical documentation:
+- Four daily views: **AI News**, **Research**, **Social**, and **GitHub Trending**.
+- Cross-category topics and a compact executive briefing grounded in current evidence.
+- Searchable directories for **AI models**, **AI tools**, and **people to follow**.
+- Machine-readable reports, `llms.txt`, `ai-index.json`, and a local MCP interface.
 
-- [Documentation index](https://github.com/BlockFrame/wiredframe-radar/tree/main/docs)
-- [Getting started](https://github.com/BlockFrame/wiredframe-radar/blob/main/docs/getting-started.md)
-- [Deployment guide](https://github.com/BlockFrame/wiredframe-radar/blob/main/docs/deployment.md)
-- [Roadmap](https://github.com/BlockFrame/wiredframe-radar/blob/main/docs/roadmap.md)
+## Documentation model
 
-This Wiki provides the operational overview; implementation detail remains versioned with the code.
+The Wiki is the orientation layer: it explains where to start and how the parts fit together. Version-sensitive details live with the code under [`docs/`](https://github.com/BlockFrame/wiredframe-radar/tree/main/docs), which is the source of truth for configuration, architecture, operations, and governance.
+
+When the Wiki and repository documentation differ, follow the repository documentation and open a documentation issue.

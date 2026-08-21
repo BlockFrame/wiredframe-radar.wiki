@@ -1,23 +1,30 @@
 # Architecture
 
-Wiredframe Radar converts a curated set of AI sources into a daily, evidence-linked briefing.
+R[AI]DAR is a checkpointed Python pipeline that produces versioned report data for a static SvelteKit application.
 
 ```mermaid
-flowchart LR
-    A[News, research, social and GitHub sources] --> B[Collection and normalization]
-    B --> C[Deduplication and relevance ranking]
-    C --> D[LLM analysis and topic synthesis]
-    D --> E[Evidence-link enrichment and quality checks]
-    E --> F[Validated report artifacts]
-    F --> G[GitHub Pages data repository]
-    G --> H[Vercel production site]
+flowchart TD
+    SOURCES[News, Research, X and GitHub sources] --> GATHER[Collect and normalize]
+    GATHER --> ANALYZE[Analyze and rank by category]
+    ANALYZE --> SYNTH[Cross-category topics and executive summary]
+    SYNTH --> LINKS[Deterministic-first evidence links]
+    LINKS --> GATE{Publish gate}
+    GATE -->|Valid| DATA[Versioned report data]
+    GATE -->|Invalid| KEEP[Keep last good report]
+    DATA --> VERCEL[Vercel static deployment]
 ```
 
-## Design principles
+## Core boundaries
 
-- **Evidence first.** Every published insight should resolve to current source items.
-- **Fail safely.** Validation protects publication, while observability makes partial failures visible.
-- **Deterministic where possible.** Source identity, dates and artifact validation do not rely on model judgement.
-- **Cost-aware intelligence.** Model routing is explicit, measured and bounded by task criticality.
+| Layer | Responsibility |
+|---|---|
+| Collection | Retrieve the exact coverage window and record per-source health. |
+| Category analysis | Filter, batch-analyze, rank, and summarize News, Research, Social, and GitHub independently. |
+| Synthesis | Build current-evidence, cross-category topics and the executive briefing. |
+| Enrichment | Attach internal evidence links deterministically, using a model only for unresolved references. |
+| Validation | Enforce schema, evidence, fallback-rate, editorial, and numeric quality contracts. |
+| Delivery | Commit validated JSON to `main`; Vercel builds and serves the static application. |
 
-For the detailed system design, see the [versioned architecture documentation](https://github.com/BlockFrame/wiredframe-radar/blob/main/docs/architecture.md).
+Historical summaries are anti-repetition context, never evidence for a current claim. Critical synthesis fails closed; incomplete link enrichment fails open so valid paid output is not discarded.
+
+Read the [versioned architecture documentation](https://github.com/BlockFrame/wiredframe-radar/blob/main/docs/architecture.md) for sequence diagrams, data contracts, and failure boundaries.

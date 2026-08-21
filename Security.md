@@ -1,17 +1,16 @@
 # Security
 
-## Baseline controls
+> **Do not open a public Issue for a suspected vulnerability, credential exposure, or data-security concern.**
 
-- GitHub secret scanning and push protection are enabled.
-- Dependabot security updates and dependency review are enabled.
-- CodeQL default setup monitors the repository.
-- GitHub Actions are SHA-pinned where third-party actions are used.
-- `main` has linear-history protection and disallows force pushes and deletion.
+Use [GitHub private vulnerability reporting](https://github.com/BlockFrame/wiredframe-radar/security/advisories/new) and include impact, reproduction steps, affected paths or deployments, and a suggested remediation when available.
 
-## Reporting and triage
+## Security boundaries
 
-Never commit API keys, tokens or production credentials. Report a suspected vulnerability privately through the repository’s [Security Policy](https://github.com/BlockFrame/wiredframe-radar/security/policy).
+- Never commit API keys, provider tokens, raw production prompts, checkpoints, or sensitive responses.
+- Routine tests must mock paid providers and GetXAPI.
+- Third-party content is untrusted input and must remain separated from system instructions.
+- Model-routing, billing, workflow, evidence-contract, and publishing-gate changes require explicit review.
+- Actions are SHA-pinned; dependency review, Dependabot, secret scanning, push protection, and CodeQL provide independent controls.
+- `main` disallows force pushes and deletion; validated automation uses a narrowly scoped deploy-key bypass.
 
-Security findings are triaged through GitHub Issues. Current CodeQL findings are tracked before adding them as a merge-blocking gate, so that a gate represents a reviewed risk policy rather than unresolved legacy debt.
-
-See the [repository security policy](https://github.com/BlockFrame/wiredframe-radar/blob/main/.github/SECURITY.md).
+The canonical policy is [`.github/SECURITY.md`](https://github.com/BlockFrame/wiredframe-radar/blob/main/.github/SECURITY.md). General bugs and operational incidents may use Issues only when they contain no confidential security information.
